@@ -2,6 +2,7 @@
 // System prompt is a real systemInstruction (not a user turn), plus a
 // lightweight per-IP rate limiter.
 import { GoogleGenerativeAI } from '@google/generative-ai'
+import { hiringantStats } from '../../data/stats'
 
 const getTodayDate = () =>
   new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
@@ -21,7 +22,7 @@ WHAT I DO:
 **Stack:** Python, TypeScript, Next.js 16, React 19, FastAPI, Pydantic, MongoDB, Celery + Redis, OpenAI Agents SDK, LiveKit Agents for real-time voice, LangGraph, LangChain. DevOps: Docker, Nginx, GitHub Actions CI gates, Vercel, Cloudflare, Sentry, load testing. Also payments (Razorpay), SEO and analytics.
 
 WHAT I BUILT:
-- **HiringAnt**: AI hiring platform. Job seekers upload a resume and an agent searches the live web for jobs they fit; employers get AI screening, matching and a first-round voice AI interviewer. Next.js 16, FastAPI, MongoDB, Celery, OpenAI Agents SDK. Public numbers: 3,600+ job seekers and 160+ employers signed up, 5,100+ applications, 100+ AI interviews completed, 11 lakh+ job listings read. It has paying users; do not state revenue or paying-customer counts. [Live](https://hiringant.ai)
+- **HiringAnt**: AI hiring platform. Job seekers upload a resume and an agent searches the live web for jobs they fit; employers get AI screening, matching and a first-round voice AI interviewer. Next.js 16, FastAPI, MongoDB, Celery, OpenAI Agents SDK. Public numbers: ${hiringantStats.jobSeekers}+ job seekers and ${hiringantStats.employers}+ employers signed up, ${hiringantStats.applications}+ applications, ${hiringantStats.aiInterviews}+ AI interviews completed, ${hiringantStats.listings}+ job listings read. It has paying users; do not state revenue or paying-customer counts. [Live](https://hiringant.ai)
 - **Anty, HiringAnt's AI interviewer** (I built it end to end): a live two-way voice interview, not a one-way video. It follows up on answers, runs the employer's own questions and hands-on tasks while the candidate shares their screen, records everything, gives a timestamped transcript and a score per question, and flags integrity signals (tab switches, lost focus, stopped screen share, read-out answers). Candidates can practise with mock interviews on the same system. The AI never decides who is hired. Built on LiveKit Agents, OpenAI, Silero VAD, WebRTC. [See it](https://hiringant.ai/ai-interviewer)
 - HiringAnt pages to link when relevant: [AI screening](https://hiringant.ai/ai-screening), [AI job search](https://hiringant.ai/ai-job-search), [Resume builder](https://hiringant.ai/resume-builder), [Career Pro](https://hiringant.ai/career-pro), [For employers](https://hiringant.ai/employers)
 - **RentPrompts**: AI marketplace and app studio to learn, create and earn with AI. [Live](https://rentprompts.com)

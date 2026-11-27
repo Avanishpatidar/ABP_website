@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { profile, products, clients, hiringantLinks, kits, kitUrl, kitPrice, hiringantPosts, reels, markdownFor, EMAIL } from '~/data/site'
+import { profile, products, clients, hiringantLinks, hiringantStats, kits, kitUrl, kitPrice, hiringantPosts, reels, markdownFor, EMAIL } from '~/data/site'
 const interview = useInterview()
 usePageSeo('/')
 const topReels = [...reels.filter(r => r.kind === 'ai').slice(0, 2), ...reels.filter(r => r.kind === 'real').slice(0, 2)]
@@ -12,8 +12,8 @@ const topReels = [...reels.filter(r => r.kind === 'ai').slice(0, 2), ...reels.fi
       <div>
         <p>
           I am the CTO of <a href="https://hiringant.ai" target="_blank" rel="noopener">HiringAnt</a>, an AI hiring platform
-          I built from the first commit and took to paying users. More than 3,600 job seekers and 160 employers
-          have signed up. I also lead agentic AI at
+          I built from the first commit and took to paying users. More than {{ hiringantStats.jobSeekers }} job seekers and
+          {{ hiringantStats.employers }} employers have signed up. I also lead agentic AI at
           <a href="https://rentprompts.com" target="_blank" rel="noopener">RentPrompts</a>.
         </p>
         <p>

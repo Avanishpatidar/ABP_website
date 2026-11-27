@@ -1,6 +1,9 @@
 // Single source of truth for the site. The human pages and the agent-readable
 // markdown (the Agent toggle, /llms.txt) are both rendered from this file, so
 // they cannot drift apart. Edit here.
+// HiringAnt's numbers come from ./stats, which each build fills with the live counts.
+import { hiringantStats } from './stats'
+export { hiringantStats }
 
 export const SITE_URL = 'https://www.avanishpatidar.in'
 export const EMAIL = 'avanish.patidar07@gmail.com'
@@ -24,7 +27,7 @@ export const profile = {
 export const about = {
   intro: [
     'I am Avanish Patidar, an AI product engineer from Indore, India. Most people know me as ABP.',
-    'I joined RentPrompts as a GenAI intern in mid-2025. Within a year I was leading its agentic AI work and building HiringAnt as CTO. I designed HiringAnt from the first commit, wrote most of it, and took it to paying users. More than 3,600 job seekers and 160 employers have signed up, and it has read over 11 lakh job listings to find them matches.',
+    `I joined RentPrompts as a GenAI intern in mid-2025. Within a year I was leading its agentic AI work and building HiringAnt as CTO. I designed HiringAnt from the first commit, wrote most of it, and took it to paying users. More than ${hiringantStats.jobSeekers} job seekers and ${hiringantStats.employers} employers have signed up, and it has read over ${hiringantStats.listings} job listings to find them matches.`,
     'Alongside the products, I build software for businesses that need it to simply work: a website and CMS for a staffing company, a payroll portal that turns a spreadsheet into 173 salary slips a month.',
     'I like the whole job, not one layer of it: talking to the people who will use the thing, deciding what to build, shipping the frontend, the backend and the agents, then watching the numbers and fixing what they show.'
   ],
@@ -51,7 +54,7 @@ export const about = {
 export const faq = [
   { q: 'Who is Avanish Patidar?', a: 'That is me. People call me ABP. I am an AI product engineer from Indore, India, CTO of HiringAnt and Agentic AI Lead at RentPrompts.' },
   { q: 'What do you build?', a: 'AI products that have to work for real users: multi-agent pipelines, real-time voice AI, automation, and the full web product around them. HiringAnt, RentPrompts, PrepOwl and Yashraj Books are mine; I also built systems for Aradhya Manpower and Tharu & Sons.' },
-  { q: 'What is HiringAnt, and what did you do there?', a: 'HiringAnt (hiringant.ai) is an AI hiring platform for job seekers and employers. I am the CTO. I wrote the first commit, built most of it, and took it to paying users. More than 3,600 job seekers and 160 employers have signed up.' },
+  { q: 'What is HiringAnt, and what did you do there?', a: `HiringAnt (hiringant.ai) is an AI hiring platform for job seekers and employers. I am the CTO. I wrote the first commit, built most of it, and took it to paying users. More than ${hiringantStats.jobSeekers} job seekers and ${hiringantStats.employers} employers have signed up.` },
   { q: 'Do you really do the marketing and videos too?', a: 'Yes. I run HiringAnt\'s SEO and Meta ads, and I write, shoot and edit the reels myself; the top five have over 450,000 views. I also run Error by Night, my YouTube channel with 11.9K subscribers.' },
   { q: 'Are you available for projects?', a: 'Yes, for a few at a time. Send me what you are building: an AI product from scratch, an automation, a voice agent, a launch that needs users, or an AI feature that keeps breaking in production.' },
   { q: 'How do I reach you?', a: 'Email me at avanish.patidar07@gmail.com. I read every email myself, and it is the only way to reach me.' }
@@ -66,7 +69,7 @@ export const products: Product[] = [
     summary: 'An AI hiring platform with two sides. Job seekers upload a résumé and an agent searches the live web for jobs they fit. Employers get AI screening, matching and a first-round AI interviewer.',
     points: [
       'Built from the first commit and taken to paying users.',
-      '3,600+ job seekers and 160+ employers signed up; 5,100+ applications, 51,000+ job matches and 100+ AI interviews completed.',
+      `${hiringantStats.jobSeekers}+ job seekers and ${hiringantStats.employers}+ employers signed up; ${hiringantStats.applications}+ applications, ${hiringantStats.jobMatches}+ job matches and ${hiringantStats.aiInterviews}+ AI interviews completed.`,
       'A multi-agent pipeline for sourcing, screening, interviewing and decisions, with human approval before anything is sent.',
       'A real-time voice AI interviewer, a résumé builder, mock interviews and always-on Job Agents.',
       'Everything around the AI too: payments, SEO, email, admin tools, CI gates and production monitoring.'
@@ -131,7 +134,7 @@ export const experience: Role[] = [
     title: 'CTO', org: 'HiringAnt', url: 'https://hiringant.ai', time: 'Feb 2026 to now · Indore',
     points: [
       'Own the product and the whole stack: architecture, agents, backend, frontend and infrastructure.',
-      'Took the platform from an empty repository to paying users, with 3,600+ job seekers and 160+ employers signed up.',
+      `Took the platform from an empty repository to paying users, with ${hiringantStats.jobSeekers}+ job seekers and ${hiringantStats.employers}+ employers signed up.`,
       'Run the engineering process: PR gates, hermetic tests, contract checks, nightly performance and load runs.'
     ]
   },
